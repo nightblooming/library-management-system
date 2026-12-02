@@ -1,9 +1,23 @@
 /*Renders one book; used with a key prop equal to the book's id when mapped.
 Encapsulates the visual card for a single book and links directly to /books/:id when clicked. */
+
 import { Link } from 'react-router-dom';
+import { useReadingList } from '../context/ReadingListContext';
 
 export default function BookCard({ book }) {
+  const { addBook, removeBook, isInReadingList } = useReadingList();
   const copies = book.availableCopies ?? book.totalCopies ?? 0;
+  const saved = isInReadingList(book.id);
+
+  const handleToggleList = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (saved) {
+      removeBook(book.id);
+    } else {
+      addBook(book);
+    }
+  };
 
   return (
     <Link
@@ -30,8 +44,19 @@ export default function BookCard({ book }) {
         <p className="mt-1 text-sm text-slate-600">by {book.author}</p>
       </div>
 
-      <div className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-400">
-        ISBN: {book.isbn}
+      <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
+        <span className="text-xs text-slate-400">ISBN: {book.isbn}</span>
+        <button
+          type="button"
+          onClick={handleToggleList}
+          className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+            saved
+              ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+              : 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100'
+          }`}
+        >
+          {saved ? 'In Reading List ✓' : '+ Reading List'}
+        </button>
       </div>
     </Link>
   );

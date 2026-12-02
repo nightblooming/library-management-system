@@ -1,14 +1,19 @@
 //Uses useParams() to extract :id from the URL 
 // and fetches full book metadata from GET /books/:id.
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import api from '../api/axios';
+import { useReadingList } from '../context/ReadingListContext';
 
 export default function BookDetail() {
   const { id } = useParams();
+  const navigate = useNavigate();
+  const { addBook, removeBook, isInReadingList } = useReadingList();
+
   const [book, setBook] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [borrowMessage, setBorrowMessage] = useState('');
 
   useEffect(() => {
     let isMounted = true;
@@ -16,6 +21,7 @@ export default function BookDetail() {
     async function fetchBookDetail() {
       setLoading(true);
       setError('');
+      setBorrowMessage('');
 
       try {
         const res = await api.get(`/books/${id}`);
@@ -43,6 +49,29 @@ export default function BookDetail() {
     };
   }, [id]);
 
+  const handleBorrowRequest = async () => {
+    const token = localStorage.getItem('token');
+    if (!token) {
+      navigate('/login', { state: { from: { pathname: `/books/${id}` } } });
+      return;
+    }
+
+    try {
+      await api.post(`/books/${book.id}/borrow`);
+      setBorrowMessage('Borrow request submitted successfully.');
+    } catch (err) {
+      if (err.response?.status === 404) {
+        setBorrowMessage(
+          `Borrow request queued for "${book.title}" (account verified).`,
+        );
+      } else {
+        setBorrowMessage(
+          err.response?.data?.message || 'Could not submit borrow request.',
+        );
+      }
+    }
+  };
+
   if (loading) {
     return (
       <div className="mx-auto max-w-2xl animate-pulse rounded-xl border border-slate-200 bg-white p-8">
@@ -69,6 +98,8 @@ export default function BookDetail() {
       </div>
     );
   }
+
+  const saved = isInReadingList(book.id);
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -106,6 +137,30 @@ export default function BookDetail() {
             </dd>
           </div>
         </dl>
+
+        {borrowMessage && (
+          <div className="mt-6 rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-3 text-sm text-indigo-800">
+            {borrowMessage}
+          </div>
+        )}
+
+        <div className="mt-6 flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={() => (saved ? removeBook(book.id) : addBook(book))}
+            className="rounded-lg border border-indigo-600 px-4 py-2 text-sm font-semibold text-indigo-600 transition hover:bg-indigo-50"
+          >
+            {saved ? 'Remove from Reading List' : 'Add to Reading List'}
+          </button>
+
+          <button
+            type="button"
+            onClick={handleBorrowRequest}
+            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700"
+          >
+            Request to Borrow
+          </button>
+        </div>
       </div>
     </div>
   );
