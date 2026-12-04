@@ -5,9 +5,18 @@ import { PrismaModule } from './prisma/prisma.module';
 import { GenresModule } from './genres/genres.module';
 import { AuthModule } from './auth/auth.module';
 import { BooksModule } from './books/books.module';
+import { BorrowRequestsModule } from './borrow-requests/borrow-requests.module';
+import { BookingsModule } from './bookings/bookings.module';
 
 @Module({
-  imports: [GenresModule, AuthModule, BooksModule],
+  imports: [
+    PrismaModule,
+    GenresModule,
+    AuthModule,
+    BooksModule,
+    BorrowRequestsModule,
+    BookingsModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
