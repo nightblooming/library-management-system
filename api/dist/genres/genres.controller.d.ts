@@ -6,9 +6,9 @@ export declare class GenresController {
     constructor(genresService: GenresService);
     create(createGenreDto: CreateGenreDto): Promise<{
         name: string;
-        id: number;
         createdAt: Date;
         updatedAt: Date;
+        id: number;
     }>;
     findAll(): Promise<({
         _count: {
@@ -16,38 +16,38 @@ export declare class GenresController {
         };
     } & {
         name: string;
-        id: number;
         createdAt: Date;
         updatedAt: Date;
+        id: number;
     })[]>;
     findOne(id: number): Promise<{
         books: {
-            id: number;
             createdAt: Date;
             updatedAt: Date;
+            id: number;
             title: string;
             author: string;
-            isbn: string;
             totalCopies: number;
-            genreId: number;
+            isbn: string;
             publishedAt: Date | null;
+            genreId: number;
         }[];
     } & {
         name: string;
-        id: number;
         createdAt: Date;
         updatedAt: Date;
+        id: number;
     }>;
     update(id: number, updateGenreDto: UpdateGenreDto): Promise<{
         name: string;
-        id: number;
         createdAt: Date;
         updatedAt: Date;
+        id: number;
     }>;
     remove(id: number): Promise<{
         name: string;
-        id: number;
         createdAt: Date;
         updatedAt: Date;
+        id: number;
     }>;
 }

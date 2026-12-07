@@ -13,39 +13,39 @@ export declare class BooksService {
     create(createBookDto: CreateBookDto): Promise<{
         genre: {
             name: string;
-            id: number;
             createdAt: Date;
             updatedAt: Date;
+            id: number;
         };
     } & {
-        id: number;
         createdAt: Date;
         updatedAt: Date;
+        id: number;
         title: string;
         author: string;
-        isbn: string;
         totalCopies: number;
-        genreId: number;
+        isbn: string;
         publishedAt: Date | null;
+        genreId: number;
     }>;
     findAll(query: FindAllBooksQuery): Promise<{
         data: ({
             genre: {
                 name: string;
-                id: number;
                 createdAt: Date;
                 updatedAt: Date;
+                id: number;
             };
         } & {
-            id: number;
             createdAt: Date;
             updatedAt: Date;
+            id: number;
             title: string;
             author: string;
-            isbn: string;
             totalCopies: number;
-            genreId: number;
+            isbn: string;
             publishedAt: Date | null;
+            genreId: number;
         })[];
         meta: {
             total: number;
@@ -57,48 +57,48 @@ export declare class BooksService {
     findOne(id: number): Promise<{
         genre: {
             name: string;
-            id: number;
             createdAt: Date;
             updatedAt: Date;
+            id: number;
         };
     } & {
-        id: number;
         createdAt: Date;
         updatedAt: Date;
+        id: number;
         title: string;
         author: string;
-        isbn: string;
         totalCopies: number;
-        genreId: number;
+        isbn: string;
         publishedAt: Date | null;
+        genreId: number;
     }>;
     update(id: number, updateBookDto: UpdateBookDto): Promise<{
         genre: {
             name: string;
-            id: number;
             createdAt: Date;
             updatedAt: Date;
+            id: number;
         };
     } & {
-        id: number;
         createdAt: Date;
         updatedAt: Date;
+        id: number;
         title: string;
         author: string;
-        isbn: string;
         totalCopies: number;
-        genreId: number;
+        isbn: string;
         publishedAt: Date | null;
+        genreId: number;
     }>;
     remove(id: number): Promise<{
-        id: number;
         createdAt: Date;
         updatedAt: Date;
+        id: number;
         title: string;
         author: string;
-        isbn: string;
         totalCopies: number;
-        genreId: number;
+        isbn: string;
         publishedAt: Date | null;
+        genreId: number;
     }>;
 }

@@ -16,6 +16,7 @@ const auth_module_1 = require("./auth/auth.module");
 const books_module_1 = require("./books/books.module");
 const borrow_requests_module_1 = require("./borrow-requests/borrow-requests.module");
 const bookings_module_1 = require("./bookings/bookings.module");
+const reviews_module_1 = require("./reviews/reviews.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -28,6 +29,7 @@ exports.AppModule = AppModule = __decorate([
             books_module_1.BooksModule,
             borrow_requests_module_1.BorrowRequestsModule,
             bookings_module_1.BookingsModule,
+            reviews_module_1.ReviewsModule,
         ],
         controllers: [app_controller_1.AppController],
         providers: [app_service_1.AppService],
