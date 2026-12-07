@@ -12,8 +12,8 @@ export declare class ReviewsService {
                 id: number;
             };
         } & {
-            createdAt: Date;
             id: number;
+            createdAt: Date;
             bookId: number;
             userId: number;
             rating: number;
@@ -26,8 +26,8 @@ export declare class ReviewsService {
             id: number;
         };
     } & {
-        createdAt: Date;
         id: number;
+        createdAt: Date;
         bookId: number;
         userId: number;
         rating: number;

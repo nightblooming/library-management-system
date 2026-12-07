@@ -13,14 +13,14 @@ export declare class BooksService {
     create(createBookDto: CreateBookDto): Promise<{
         genre: {
             name: string;
+            id: number;
             createdAt: Date;
             updatedAt: Date;
-            id: number;
         };
     } & {
+        id: number;
         createdAt: Date;
         updatedAt: Date;
-        id: number;
         title: string;
         author: string;
         totalCopies: number;
@@ -32,14 +32,14 @@ export declare class BooksService {
         data: ({
             genre: {
                 name: string;
+                id: number;
                 createdAt: Date;
                 updatedAt: Date;
-                id: number;
             };
         } & {
+            id: number;
             createdAt: Date;
             updatedAt: Date;
-            id: number;
             title: string;
             author: string;
             totalCopies: number;
@@ -57,14 +57,14 @@ export declare class BooksService {
     findOne(id: number): Promise<{
         genre: {
             name: string;
+            id: number;
             createdAt: Date;
             updatedAt: Date;
-            id: number;
         };
     } & {
+        id: number;
         createdAt: Date;
         updatedAt: Date;
-        id: number;
         title: string;
         author: string;
         totalCopies: number;
@@ -75,14 +75,14 @@ export declare class BooksService {
     update(id: number, updateBookDto: UpdateBookDto): Promise<{
         genre: {
             name: string;
+            id: number;
             createdAt: Date;
             updatedAt: Date;
-            id: number;
         };
     } & {
+        id: number;
         createdAt: Date;
         updatedAt: Date;
-        id: number;
         title: string;
         author: string;
         totalCopies: number;
@@ -91,9 +91,9 @@ export declare class BooksService {
         genreId: number;
     }>;
     remove(id: number): Promise<{
+        id: number;
         createdAt: Date;
         updatedAt: Date;
-        id: number;
         title: string;
         author: string;
         totalCopies: number;

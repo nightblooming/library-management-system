@@ -14,17 +14,17 @@ export declare class BookingsService {
         };
         space: {
             name: string;
+            id: number;
             createdAt: Date;
             updatedAt: Date;
-            id: number;
             capacity: number;
             location: string | null;
             description: string | null;
         };
     } & {
+        id: number;
         createdAt: Date;
         updatedAt: Date;
-        id: number;
         status: import("@prisma/client").$Enums.BookingStatus;
         userId: number;
         spaceId: number;
@@ -41,17 +41,17 @@ export declare class BookingsService {
         };
         space: {
             name: string;
+            id: number;
             createdAt: Date;
             updatedAt: Date;
-            id: number;
             capacity: number;
             location: string | null;
             description: string | null;
         };
     } & {
+        id: number;
         createdAt: Date;
         updatedAt: Date;
-        id: number;
         status: import("@prisma/client").$Enums.BookingStatus;
         userId: number;
         spaceId: number;
@@ -62,17 +62,17 @@ export declare class BookingsService {
     findMine(userId: number): Promise<({
         space: {
             name: string;
+            id: number;
             createdAt: Date;
             updatedAt: Date;
-            id: number;
             capacity: number;
             location: string | null;
             description: string | null;
         };
     } & {
+        id: number;
         createdAt: Date;
         updatedAt: Date;
-        id: number;
         status: import("@prisma/client").$Enums.BookingStatus;
         userId: number;
         spaceId: number;

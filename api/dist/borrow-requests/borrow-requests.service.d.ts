@@ -12,9 +12,9 @@ export declare class BorrowRequestsService {
             role: import("@prisma/client").$Enums.Role;
         };
         book: {
+            id: number;
             createdAt: Date;
             updatedAt: Date;
-            id: number;
             title: string;
             author: string;
             totalCopies: number;
@@ -23,9 +23,9 @@ export declare class BorrowRequestsService {
             genreId: number;
         };
     } & {
+        id: number;
         createdAt: Date;
         updatedAt: Date;
-        id: number;
         bookId: number;
         dueDate: Date | null;
         status: import("@prisma/client").$Enums.BorrowStatus;
@@ -40,9 +40,9 @@ export declare class BorrowRequestsService {
             role: import("@prisma/client").$Enums.Role;
         };
         book: {
+            id: number;
             createdAt: Date;
             updatedAt: Date;
-            id: number;
             title: string;
             author: string;
             totalCopies: number;
@@ -51,9 +51,9 @@ export declare class BorrowRequestsService {
             genreId: number;
         };
     } & {
+        id: number;
         createdAt: Date;
         updatedAt: Date;
-        id: number;
         bookId: number;
         dueDate: Date | null;
         status: import("@prisma/client").$Enums.BorrowStatus;
@@ -69,9 +69,9 @@ export declare class BorrowRequestsService {
             role: import("@prisma/client").$Enums.Role;
         };
         book: {
+            id: number;
             createdAt: Date;
             updatedAt: Date;
-            id: number;
             title: string;
             author: string;
             totalCopies: number;
@@ -80,9 +80,9 @@ export declare class BorrowRequestsService {
             genreId: number;
         };
     } & {
+        id: number;
         createdAt: Date;
         updatedAt: Date;
-        id: number;
         bookId: number;
         dueDate: Date | null;
         status: import("@prisma/client").$Enums.BorrowStatus;
@@ -92,9 +92,9 @@ export declare class BorrowRequestsService {
     })[]>;
     findMine(userId: number): Promise<({
         book: {
+            id: number;
             createdAt: Date;
             updatedAt: Date;
-            id: number;
             title: string;
             author: string;
             totalCopies: number;
@@ -103,9 +103,9 @@ export declare class BorrowRequestsService {
             genreId: number;
         };
     } & {
+        id: number;
         createdAt: Date;
         updatedAt: Date;
-        id: number;
         bookId: number;
         dueDate: Date | null;
         status: import("@prisma/client").$Enums.BorrowStatus;
@@ -121,9 +121,9 @@ export declare class BorrowRequestsService {
             role: import("@prisma/client").$Enums.Role;
         };
         book: {
+            id: number;
             createdAt: Date;
             updatedAt: Date;
-            id: number;
             title: string;
             author: string;
             totalCopies: number;
@@ -132,9 +132,9 @@ export declare class BorrowRequestsService {
             genreId: number;
         };
     } & {
+        id: number;
         createdAt: Date;
         updatedAt: Date;
-        id: number;
         bookId: number;
         dueDate: Date | null;
         status: import("@prisma/client").$Enums.BorrowStatus;
